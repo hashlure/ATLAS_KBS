@@ -175,7 +175,7 @@ def get_config():
                         help="Number of parallel envs for rendering rollouts")
     parser.add_argument("--num_env_steps", type=int, default=10e6,
                         help='Number of environment steps to train (default: 10e6)')
-    parser.add_argument("--user_name", type=str, default='marl', help="[for wandb usage], to specify user's name for simply collecting training data.")
+    parser.add_argument("--user_name", type=str, default='820834523-', help="[for wandb usage], to specify user's name for simply collecting training data.")
     parser.add_argument("--use_wandb", action='store_false', default=True, help="[for wandb usage], by default True, will log date to wandb server. or else will use tensorboard to log data.")
 
     # env parameters
@@ -210,6 +210,21 @@ def get_config():
                         help="Whether to use Orthogonal initialization for weights and 0 initialization for biases")
     parser.add_argument("--gain", type=float, default=0.01,
                         help="The gain # of last action layer")
+
+    # =========================================================
+    # 🌟 ARG 时空探索模块专属参数 🌟
+    # =========================================================
+    arg_args = parser.add_argument_group("ARG_Parameters")
+    arg_args.add_argument("--n_heads", type=int, default=4, help="ARG 中 Attention 的多头数量")
+    arg_args.add_argument("--arel_depth", type=int, default=2, help="ARG 中 Transformer 的深度")
+    arg_args.add_argument("--gate_buffer_size", type=int, default=320, help="效率门控的记忆缓冲区大小")
+    arg_args.add_argument("--lr_arel", type=float, default=1e-4, help="ARG 网络的独立学习率")
+    arg_args.add_argument("--arel_omega", type=float, default=20.0, help="ARG 奖励方差惩罚的权重")
+    arg_args.add_argument("--beta_curiosity", type=float, default=0.1, help="高斯预热后的最终内在奖励系数")
+    arg_args.add_argument("--curiosity_warmup_steps", type=float, default=500000.0, help="高斯预热所需的总步数")
+    arg_args.add_argument("--target_update_cycle", type=int, default=10, help="B_net 目标网络硬更新频率")
+    # =========================================================
+
 
     # recurrent parameters
     parser.add_argument("--use_naive_recurrent_policy", action='store_true',
